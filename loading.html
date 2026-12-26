@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EXTREME X ELITE</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:100%;height:100vh;display:grid;place-items:center;overflow:hidden;background:#050001;color:#ffecef;font:12px Figtree,system-ui,sans-serif}
+.load{position:relative;width:700px;height:500px;max-width:100vw;max-height:100vh;overflow:hidden;background:radial-gradient(circle at 50% 42%,#54000f,#140105 45%,#050001 75%);transition:opacity .6s,scale .6s}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.center{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.emblem{position:relative;width:170px;height:170px;display:grid;place-items:center}
+.emblem i{position:absolute;inset:0;border-radius:50%;border:2px solid #ff17441f;border-top-color:#ff1744;filter:drop-shadow(0 0 8px #ff1744);animation:spin 1.6s cubic-bezier(.6,.2,.4,.8) infinite}
+.emblem i+i{inset:13px;border-top-color:#0000;border-bottom-color:#ff8a9d;animation-duration:2.4s;animation-direction:reverse}
+@keyframes spin{to{rotate:360deg}}
+.emblem svg{width:96px;height:96px;overflow:visible;filter:drop-shadow(0 0 14px #ff1744)}
+.hex{fill:#ff174422;stroke:#ff1744;stroke-width:2.5;stroke-dasharray:1;animation:draw 1.4s ease both}
+@keyframes draw{from{stroke-dashoffset:1;fill-opacity:0}}
+.x{animation:pop .7s 1s cubic-bezier(.2,1.6,.4,1) both;transform-origin:center}
+@keyframes pop{from{opacity:0;scale:2}}
+h1{font:700 30px "Bricolage Grotesque",sans-serif;letter-spacing:5px;white-space:nowrap;background:linear-gradient(100deg,#fff 40%,#ff1744 50%,#fff 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 2.4s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+.bar{width:300px;height:4px;margin-top:8px;border-radius:4px;background:#ffffff14}
+.bar b{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,#80001d,#ff1744,#fff);box-shadow:0 0 14px #ff1744}
+.info{width:300px;display:flex;justify-content:space-between;color:#c99aa2}
+#num{color:#fff;font-weight:600;font-variant-numeric:tabular-nums}
+.load.done{opacity:0;scale:1.15}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}canvas{display:none}}
+/* Moving border, same colors as the login card */
+.load{border-radius:26px}
+.load::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;padding:2px;background:conic-gradient(from var(--a),#6b0a1c,#ffd9c9 8%,#ff1744 18%,#2a0309 35%,#6b0a1c 50%,#ffe6dc 58%,#ff1744 68%,#2a0309 85%,#6b0a1c);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:run 3s linear infinite}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes run{to{--a:360deg}}
+/* Premium layer */
+.center{gap:10px}
+.rays{position:absolute;left:50%;top:38%;width:900px;height:900px;translate:-50% -50%;background:repeating-conic-gradient(#ff174414 0 6deg,#0000 6deg 24deg);mask:radial-gradient(closest-side,#000,#0000 75%);animation:spin 40s linear infinite}
+.emblem{width:200px;height:200px}
+.emblem i{inset:20px}.emblem i+i{inset:32px;border-bottom-color:#ffd9c9}
+.ticks{position:absolute;inset:0}
+.ticks b{position:absolute;left:calc(50% - 1px);top:0;width:2px;height:10px;border-radius:2px;background:#ffffff1f;transform-origin:1px 100px}
+.ticks b.on{background:linear-gradient(#ffe6dc,#ff1744);box-shadow:0 0 7px #ff1744}
+h1{display:flex;background:none;color:inherit;animation:none;margin-top:6px}
+h1 span{background:linear-gradient(#fff 35%,#ffd9c9 55%,#e0566b);-webkit-background-clip:text;background-clip:text;color:transparent;animation:letter .6s calc(var(--d)*60ms + .5s) both}
+@keyframes letter{from{opacity:0;translate:0 14px;filter:blur(8px)}}
+.sub{display:flex;align-items:center;gap:12px;color:#e8b9ac;letter-spacing:6px;font-size:11px}
+.sub::before,.sub::after{content:"";width:60px;height:1px;background:linear-gradient(90deg,#0000,#ffd9c9)}
+.sub::after{rotate:180deg}
+.flash{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 38%,#fff,#ff174466 18%,#0000 55%)}
+.ready .flash{animation:flash .9s ease-out}
+@keyframes flash{20%{opacity:.8}}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important}.flash,.rays{display:none}}
+</style>
+</head>
+<body>
+<div class="load">
+  <canvas width="700" height="500" aria-hidden="true"></canvas>
+  <div class="rays"></div>
+  <div class="flash"></div>
+  <div class="center">
+    <div class="emblem">
+      <i></i><i></i><div class="ticks"></div>
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <path class="hex" pathLength="1" d="M50 6L88 28v44L50 94 12 72V28z"/>
+        <g class="x"><path fill="#fff" d="M24 26h16l36 48H60z"/><path fill="#ff1744" d="M60 26h16L40 74H24z"/></g>
+      </svg>
+    </div>
+    <h1 aria-label="EXTREME X ELITE"></h1>
+    <div class="sub">PC OPTIMIZER</div>
+    <div class="bar" role="progressbar" aria-label="Loading"><b></b></div>
+    <div class="info"><span id="status">Starting up</span><span id="num">0%</span></div>
+  </div>
+</div>
+<script>
+// Put your login page file name here, e.g. 'login.html'
+const NEXT = '';
+const TIME = 3500; // loading time in milliseconds
+const load = document.querySelector('.load'), fill = document.querySelector('.bar b');
+const g = document.querySelector('canvas').getContext('2d');
+const sparks = Array.from({length: 70}, () => ({x: Math.random() * 700, y: Math.random() * 500, v: .3 + Math.random(), r: .5 + Math.random() * 1.5}));
+// 72 dial ticks that light up with the progress
+const ticks = Array.from({length: 72}, (_, i) => {
+  const el = document.createElement('b');
+  el.style.rotate = i * 5 + 'deg';
+  document.querySelector('.ticks').append(el);
+  return el;
+});
+// Title letters appear one at a time
+[...'EXTREME X ELITE'].forEach((c, i) => {
+  const el = document.createElement('span');
+  el.textContent = c === ' ' ? '\u00a0' : c;
+  el.style.setProperty('--d', i);
+  document.querySelector('h1').append(el);
+});
+let start;
+function frame(now) {
+  start ??= now;
+  const t = Math.min((now - start) / TIME, 1);
+  const pct = Math.round((1 - (1 - t) ** 2) * 100);
+  fill.style.width = pct + '%';
+  document.getElementById('num').textContent = pct + '%';
+  document.getElementById('status').textContent = pct < 35 ? 'Starting up' : pct < 75 ? 'Loading interface' : pct < 100 ? 'Preparing login' : 'Ready';
+  ticks.forEach((el, i) => el.classList.toggle('on', i < pct * .72));
+  if (t === 1) load.classList.add('ready');
+  g.clearRect(0, 0, 700, 500);
+  g.fillStyle = '#ff1744';
+  for (const s of sparks) {
+    s.y = (s.y - s.v * (1 + t * 3) + 500) % 500;
+    g.globalAlpha = s.v / 1.6;
+    g.fillRect(s.x, s.y, s.r, s.r * (2 + t * 6));
+  }
+  if (t < 1) return requestAnimationFrame(frame);
+  setTimeout(() => {
+    load.classList.add('done');
+    setTimeout(() => { if (NEXT) location.href = NEXT; }, 700);
+  }, 700);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
